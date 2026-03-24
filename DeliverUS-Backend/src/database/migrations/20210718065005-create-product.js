@@ -40,7 +40,7 @@ module.exports = {
       },
 
       scheduleId: {
-        allowNull: false,
+        allowNull: true,
         type: Sequelize.INTEGER,
         references: {
           model: {
