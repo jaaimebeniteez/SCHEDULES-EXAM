@@ -3,8 +3,46 @@ module.exports = {
     await queryInterface.createTable('Schedules', {
       id: {
         // TO-DO: Add the absent fields
+        allowNull: false,
+        autoIncrement: true,
+        primaryKey: true,
         type: Sequelize.INTEGER
-      }
+      },
+
+      startTime: {
+        allowNull: false,
+        type: Sequelize.TIME
+      },
+
+      endTime: {
+        allowNull: false,
+        type: Sequelize.TIME
+      },
+
+      restaurantId: {
+        allowNull: false,
+        type: Sequelize.INTEGER,
+        references: {
+          model: {
+            tableName: 'Restaurants'
+          },
+          key: 'id'
+        },
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE'
+      },
+
+      createdAt: {
+        allowNull: false,
+        type: Sequelize.DATE,
+        defaultValue: new Date()
+      },
+      updatedAt: {
+        allowNull: false,
+        type: Sequelize.DATE,
+        defaultValue: new Date()
+      },
+
     })
   },
 

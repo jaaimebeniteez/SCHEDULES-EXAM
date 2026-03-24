@@ -73,7 +73,41 @@ const show = async function (req, res) {
 }
 
 const showWithActiveProducts = async function (req, res) {
-  res.status(500).send('To be implemented')
+  try {
+    const currentTime = new Date().toTimeString().slice(0, 8)
+
+    const restaurant = await Restaurant.findByPk(req.params.restaurantId, {
+      attributes: { exclude: ['userId'] },
+      include: [{
+        model: RestaurantCategory,
+        as: 'restaurantCategory'
+      }]
+    })
+
+    const activeProducts = await Product.findAll({
+      where: { restaurantId: req.params.restaurantId },
+      include: [
+        {
+          model: ProductCategory,
+          as: 'productCategory'
+        },
+        {
+          model: Schedule,
+          as: 'schedule',
+          where: {
+            startTime: { [Op.lte]: currentTime },
+            endTime: { [Op.gte]: currentTime }
+          }
+        }
+      ],
+      order: [['order', 'ASC']]
+    })
+
+    restaurant.products = activeProducts
+    res.json(restaurant)
+  } catch (err) {
+    res.status(500).send(err)
+  }
 }
 
 const update = async function (req, res) {

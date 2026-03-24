@@ -16,11 +16,44 @@ const checkRestaurantExists = async (value, { req }) => {
 }
 
 const checkScheduleBelongsToRestaurantOnCreate = async (value, { req }) => {
+  try {
+    const schedule = await Schedule.findByPk(value)
 
+    if (schedule === null) {
+      return Promise.reject(new Error('The scheduleId does not exist.'))
+    }
+
+    if (schedule.restaurantId !== req.body.restaurantId) {
+      return Promise.reject(new Error('The scheduleId does not belong to the restaurant.'))
+    }
+
+    return Promise.resolve()
+  } catch (err) {
+    return Promise.reject(new Error(err))
+  }
 }
 
 const checkScheduleBelongsToRestaurantOnUpdate = async (value, { req }) => {
+  try {
+    const schedule = await Schedule.findByPk(value)
+    const product = await Product.findByPk(req.params.productId)
 
+    if (schedule === null) {
+      return Promise.reject(new Error('The scheduleId does not exist.'))
+    }
+
+    if (product === null) {
+      return Promise.reject(new Error('The productId does not exist.'))
+    }
+
+    if (schedule.restaurantId !== product.restaurantId) {
+      return Promise.reject(new Error('The scheduleId does not belong to the restaurant.'))
+    }
+
+    return Promise.resolve()
+  } catch (err) {
+    return Promise.reject(new Error(err))
+  }
 }
 
 const create = [
