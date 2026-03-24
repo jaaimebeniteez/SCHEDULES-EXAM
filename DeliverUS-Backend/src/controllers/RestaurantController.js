@@ -103,8 +103,10 @@ const showWithActiveProducts = async function (req, res) {
       order: [['order', 'ASC']]
     })
 
-    restaurant.products = activeProducts
-    res.json(restaurant)
+    const restaurantJson = restaurant.toJSON()
+    restaurantJson.products = activeProducts
+
+    res.json(restaurantJson)
   } catch (err) {
     res.status(500).send(err)
   }

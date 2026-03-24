@@ -38,6 +38,20 @@ module.exports = {
         },
         onDelete: 'cascade'
       },
+
+      scheduleId: {
+        allowNull: false,
+        type: Sequelize.INTEGER,
+        references: {
+          model: {
+            tableName: 'Schedules'
+          },
+          key: 'id'
+        },
+        onDelete: 'CASCADE',
+        onUpdate: 'CASCADE'
+      },
+
       productCategoryId: {
         type: Sequelize.INTEGER,
         allowNull: false,
